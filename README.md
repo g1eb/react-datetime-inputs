@@ -6,11 +6,11 @@ Desgined to be as simple as possible in order to afford intuitive interactions.
 
 
 ## Demo
-Click <a href="https://rawgit.com/g1eb/react-datetime-inputs/master/" target="_blank">here</a> for a live demo.
+Click <a href="https://g1eb.github.io/react-datetime-inputs/" target="_blank">here</a> for a live demo.
 
 
 ### Datetime input
-[<img src="https://raw.githubusercontent.com/g1eb/react-datetime-inputs/master/images/datetime.png" alt="React component for datetime inpt" width="300px">](https://rawgit.com/g1eb/react-datetime-inputs/master/)
+[<img src="images/datetime.png" alt="React component for datetime inpt" width="300px">](https://g1eb.github.io/react-datetime-inputs/)
 
 
 ## Install
