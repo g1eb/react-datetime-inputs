@@ -1,8 +1,11 @@
-var webpack = require('webpack');
 var path = require('path');
+var TerserPlugin = require('terser-webpack-plugin');
 
 module.exports = {
 
+  mode: 'production',
+
+  // Two builds of the same entry: a readable one and a minified one.
   entry: {
     'datetime-inputs': './src/index.js',
     'datetime-inputs.min': './src/index.js',
@@ -30,21 +33,24 @@ module.exports = {
     chunkFilename: '[id].chunk.js',
     path: path.resolve(__dirname, 'dist'),
     publicPath: '/',
-    libraryTarget: 'umd',
-    library: 'DatetimeInputs',
+    library: {
+      name: 'DatetimeInputs',
+      type: 'umd',
+    },
+    globalObject: 'this',
   },
 
   devtool: 'source-map',
 
-  plugins: [
-    new webpack.optimize.UglifyJsPlugin({
-      include: /\.min\.js$/,
-      minimize: true,
-      compress: {
-        warnings: false,
-      },
-    })
-  ],
+  optimization: {
+    minimize: true,
+    minimizer: [
+      new TerserPlugin({
+        include: /\.min\.js$/,
+        extractComments: false,
+      }),
+    ],
+  },
 
   module: {
     rules: [
@@ -54,12 +60,25 @@ module.exports = {
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['env', 'stage-0', 'react'],
+            presets: ['@babel/preset-env', '@babel/preset-react'],
           },
         },
       }, {
         test: /\.css$/,
-        loader: 'style-loader!css-loader?modules&importLoaders=1&localIdentName=[name]__[local]___[hash:base64:5]',
+        use: [
+          'style-loader',
+          {
+            loader: 'css-loader',
+            options: {
+              importLoaders: 1,
+              modules: {
+                namedExport: false,
+                exportLocalsConvention: 'as-is',
+                localIdentName: '[name]__[local]___[hash:base64:5]',
+              },
+            },
+          },
+        ],
       },
     ],
   },
