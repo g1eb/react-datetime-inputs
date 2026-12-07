@@ -1,5 +1,7 @@
 # React component for datetime input
 
+[![React component for datetime input: screenshot of the live demo](social-preview.png)](https://g1eb.github.io/react-datetime-inputs/)
+
 This component is designed to provide easy and intuitive input of moment.js datetime objects.
 
 Desgined to be as simple as possible in order to afford intuitive interactions.
